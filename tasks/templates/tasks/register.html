@@ -1,0 +1,12 @@
+{% extends "tasks/base.html" %}
+{% block title %}Cont nou | TaskFlow{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px;margin:35px auto">
+    <h1>Creează un cont</h1>
+    <p class="muted">Începe să-ți organizezi activitățile.</p>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Înregistrare</button>
+    </form>
+</div>
+{% endblock %}

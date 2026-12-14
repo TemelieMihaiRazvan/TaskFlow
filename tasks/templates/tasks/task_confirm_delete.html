@@ -1,0 +1,12 @@
+{% extends "tasks/base.html" %}
+{% block title %}Ștergere sarcină | TaskFlow{% endblock %}
+{% block content %}
+<div class="card" style="max-width:540px;margin:40px auto">
+    <h1>Ștergere sarcină</h1>
+    <p>Sigur vrei să ștergi sarcina <strong>{{ task.title }}</strong>?</p>
+    <form method="post">{% csrf_token %}
+        <button class="btn danger" type="submit">Da, șterge</button>
+        <a class="btn secondary" href="{% url 'dashboard' %}">Anulează</a>
+    </form>
+</div>
+{% endblock %}

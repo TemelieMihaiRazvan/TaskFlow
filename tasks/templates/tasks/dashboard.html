@@ -1,0 +1,55 @@
+{% extends "tasks/base.html" %}
+{% block title %}Dashboard | TaskFlow{% endblock %}
+{% block content %}
+<div class="row">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="muted">O imagine de ansamblu asupra activităților tale.</p>
+    </div>
+    <div style="text-align:right"><a class="btn" href="{% url 'task_create' %}">+ Adaugă sarcină</a></div>
+</div>
+
+<div class="grid">
+    <div class="card stat"><span class="muted">Total sarcini</span><strong>{{ stats.total }}</strong></div>
+    <div class="card stat"><span class="muted">Finalizate</span><strong>{{ stats.completed }}</strong></div>
+    <div class="card stat"><span class="muted">Active</span><strong>{{ stats.active }}</strong></div>
+    <div class="card stat"><span class="muted">Restante</span><strong>{{ stats.overdue }}</strong></div>
+</div>
+
+<div class="card">
+    <form method="get" class="row">
+        <input name="q" value="{{ search }}" placeholder="Caută o sarcină..." style="margin:0">
+        <select name="status" style="margin:0">
+            <option value="">Toate stările</option>
+            <option value="todo" {% if selected_status == "todo" %}selected{% endif %}>De făcut</option>
+            <option value="in_progress" {% if selected_status == "in_progress" %}selected{% endif %}>În lucru</option>
+            <option value="done" {% if selected_status == "done" %}selected{% endif %}>Finalizate</option>
+        </select>
+        <button class="btn secondary" type="submit">Filtrează</button>
+    </form>
+
+    <h2 style="margin-top:24px">Sarcinile mele</h2>
+    {% for task in tasks %}
+        <div class="task">
+            <div>
+                <h3 style="margin:0 0 7px">{{ task.title }}</h3>
+                <div class="muted">{{ task.category }} ·
+                    {% if task.due_date %}Termen: {{ task.due_date }}{% else %}Fără termen{% endif %}
+                </div>
+                {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+                <div style="margin-top:8px">
+                    <span class="pill {% if task.status == 'done' %}done{% endif %}">{{ task.get_status_display }}</span>
+                    <span class="pill {% if task.priority == 'high' %}high{% endif %}">Prioritate: {{ task.get_priority_display }}</span>
+                    {% if task.is_overdue %}<span class="pill high">Restantă</span>{% endif %}
+                </div>
+            </div>
+            <div class="row" style="flex:0 0 auto">
+                <a class="btn secondary" href="{% url 'task_update' task.pk %}">Editează</a>
+                <a class="btn danger" href="{% url 'task_delete' task.pk %}">Șterge</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="muted">Nu există sarcini pentru filtrul selectat. Adaugă prima ta sarcină!</p>
+    {% endfor %}
+</div>
+{% endblock %}

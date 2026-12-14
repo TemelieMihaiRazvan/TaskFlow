@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: taskflow_web
+    command: sh -c "python manage.py migrate && gunicorn taskflow.wsgi:application --bind 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - SECRET_KEY=dev-only-change-this-key
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+    volumes:
+      - taskflow_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  taskflow_data:

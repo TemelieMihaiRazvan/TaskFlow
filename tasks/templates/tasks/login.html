@@ -1,0 +1,13 @@
+{% extends "tasks/base.html" %}
+{% block title %}Autentificare | TaskFlow{% endblock %}
+{% block content %}
+<div class="card" style="max-width:460px;margin:50px auto">
+    <h1>Bine ai revenit!</h1>
+    <p class="muted">Autentifică-te pentru a-ți vedea sarcinile.</p>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Autentificare</button>
+    </form>
+    <p class="muted">Nu ai cont? <a href="{% url 'register' %}">Creează unul</a>.</p>
+</div>
+{% endblock %}
